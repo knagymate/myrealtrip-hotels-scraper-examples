@@ -1,0 +1,12 @@
+{
+  "search": "도쿄",
+  "checkIn": "2027-03-26",
+  "checkOut": "2027-03-28",
+  "stayTypes": [
+    "hotel"
+  ],
+  "starRating": [
+    "4"
+  ],
+  "maxItems": 50
+}

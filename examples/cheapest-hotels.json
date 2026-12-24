@@ -1,0 +1,11 @@
+{
+  "search": "오사카",
+  "checkIn": "2027-03-10",
+  "checkOut": "2027-03-12",
+  "sortBy": "price_low_to_high",
+  "stayTypes": [
+    "hotel"
+  ],
+  "minRating": "4.0",
+  "maxItems": 50
+}

@@ -1,0 +1,18 @@
+{
+  "search": "다낭",
+  "checkIn": "2027-04-16",
+  "checkOut": "2027-04-19",
+  "adults": 2,
+  "childAges": [
+    "5",
+    "9"
+  ],
+  "stayTypes": [
+    "resort"
+  ],
+  "facilities": [
+    "pool"
+  ],
+  "maxPrice": 400000,
+  "maxItems": 50
+}
