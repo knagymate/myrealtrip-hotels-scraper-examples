@@ -1,6 +1,34 @@
-# Output fields of the MyRealTrip Hotel Scraper
+# Input and output fields of the MyRealTrip Hotel Scraper
 
-Generated from the dataset schema of the Actor. `a.b` is a nested field, `a[].b` is a field of every element in a list. Long examples are shortened.
+The names are the same as in the Actor on Apify.
+
+## Input
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `search` | string | `도쿄` | What you would type into MyRealTrip's accommodation search: a city, region or country (e.g. 도쿄, Tokyo, 오사카, 제주, 방콕, Paris) or a hotel name. Korean names match best. Not needed when you set `searchUrl`. |
+| `searchUrl` | string | – | Full URL of a MyRealTrip accommodation search results page, e.g. https://accommodation.myrealtrip.com/union/products?keyword=도쿄&checkIn=2027-01-12&checkOut=2027-01-13&adultCount=2&selected=starRating%3Afivestar. Set the search and filters on MyRealTrip, then paste the URL here. When given, it overrides `search` and all filters; its dates and guests are used when it has them. |
+| `maxItems` | integer | `100` | Maximum number of properties to scrape. |
+| `checkIn` | string | – | Check-in date, YYYY-MM-DD, at most 365 days from today. Leave both dates empty to search a 1-night stay 7 days from today. |
+| `checkOut` | string | – | Check-out date, YYYY-MM-DD, later than the check-in date. |
+| `adults` | integer | `2` | Number of adult guests. |
+| `childAges` | array | – | Age of each child traveling, one entry per child (0–17), e.g. [5, 9] for two children. Leave empty when no children travel. |
+| `sortBy` | string | `recommended` | Order of the results, as on MyRealTrip's search page. One of `recommended`, `price_low_to_high`, `price_high_to_low`, `discount_high_to_low`. |
+| `stayTypes` | array | – | Only properties of any of these types. Leave empty for all types. Any of `hotel`, `bnb`, `budget_hotel`, `hostel`, `korean_minbak`, `traditional`, `pension_villa`, `resort`, `apartment`, `camping_glamping`, `local_homestay`. |
+| `minPrice` | integer | – | Lowest nightly price in Korean won. |
+| `maxPrice` | integer | – | Highest nightly price in Korean won. |
+| `minRating` | string | `any` | Only properties with at least this guest review score (out of 5). One of `any`, `3.5`, `4.0`, `4.5`. |
+| `starRating` | array | – | Only properties with any of these star ratings. Any of `1`, `2`, `3`, `4`, `5`. |
+| `freeCancellation` | boolean | `false` | Only properties with a free-cancellation rate. |
+| `meals` | array | – | Only properties with a rate that includes any of these meals. Any of `all_inclusive`, `breakfast`, `dinner`. |
+| `facilities` | array | – | Only properties with any of these facilities. Any of `wifi`, `laundry`, `parking`, `spa_sauna`, `fitness`, `pool`, `barbecue`, `pets`. |
+| `roomViews` | array | – | Only properties with rooms that have any of these views. Any of `city`, `sea`, `mountain`. |
+| `roomFeatures` | array | – | Only properties with rooms that have any of these features. Any of `air_conditioner`, `kitchen`, `terrace`, `washer`, `indoor_spa`. |
+
+## Output
+
+`a.b` is a nested field, `a[].b` is a field of every element in a list. Long examples are shortened.
+A value the site does not show is `null` or empty.
 
 | Field | Type | Description | Example |
 |---|---|---|---|

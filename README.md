@@ -2,19 +2,25 @@
 
 Download the hotel prices that Korean travelers see on MyRealTrip (마이리얼트립), for any destination and travel dates, as JSON, CSV or Excel.
 
+MyRealTrip is a South Korean travel platform that sells stays in Korea and worldwide, from hotels and resorts to Korean-run guesthouses.
+
 These examples use the [MyRealTrip Hotel Scraper](https://apify.com/knagymate/my-real-trip-hotels-scraper), a hosted Actor on Apify. You need a free Apify account and an API token; you don't have to host anything. The repository holds client examples only, the Actor itself runs on Apify.
 
 > **Disclosure:** I am the author and maintainer of this Actor. This project is independent and is not affiliated with or endorsed by MyRealTrip.
 
 ## What you get
 
-- Price per night without taxes and total price of the stay with taxes, in Korean won
-- Crossed-out price, discount in percent, coupons and promotions
-- Free cancellation, sold-out status and notes such as "1 room left at this rate"
-- Guest score, number of reviews and MyRealTrip's AI summary of the reviews
-- Property type, star rating, city, coordinates and main photo
+- **Price per night** without taxes and **total price** of the stay with taxes, in Korean won (`pricePerNight`, `totalPrice`)
+- **Crossed-out price and discount** in percent (`originalPricePerNight`, `discountPercent`)
+- **Coupons and promotions** (`deals`)
+- **Free cancellation and sold-out status** (`freeCancellation`, `isSoldOut`)
+- **Notes** such as "1 room left at this rate", in Korean (`availabilityNote`)
+- **Guest score** and number of reviews (`reviewScore`, `reviewCount`)
+- **MyRealTrip's AI summary** of the reviews (`aiReviewSummary`)
+- **Property type, star rating, city**, coordinates and main photo (`propertyType`, `starRating`, `city`, `latitude`, `longitude`, `image`)
+- **Filters** for price, rating, stars, meals, facilities and room views (`maxPrice`, `minRating`, `meals`, `facilities`, `roomViews`)
 
-All fields are described in [FIELDS.md](FIELDS.md). [sample/sample.csv](sample/sample.csv) has 60 real rows.
+[FIELDS.md](FIELDS.md) describes every input and output field, with types, defaults and allowed values. [sample/sample.csv](sample/sample.csv) has 60 real rows.
 
 ## Who it is for
 
@@ -97,21 +103,9 @@ python to_csv.py <dataset ID> results.csv
 python to_csv.py <dataset ID> results.xlsx
 ```
 
-## What it costs
-
-You pay per result plus a small start fee. ~1,000 properties ≈ $5.00 on the Free plan.
-
-| Results | Free plan | Gold plan and above, about |
-|---|---|---|
-| 50 properties | $0.25 | $0.10 |
-| 1,000 properties | $5.00 | $2.00 |
-| 10,000 properties | $50.00 | $20.00 |
-
-Prices as of December 2026; the [Store page](https://apify.com/knagymate/my-real-trip-hotels-scraper) always shows the current ones. The examples stop at 50 properties, and the quick start scripts also set a $0.50 limit per run.
-
 ## Use cases
 
-Paste one of these inputs into the Actor's JSON input in Apify Console, or use it as the input in the scripts above. The dates are examples, so set your own.
+Paste one of these inputs into the Actor's JSON input in Apify Console, or use it as the input in the scripts above. The dates are examples, so set your own. Every example stops at 50 properties or fewer.
 
 | Use case | What it does | Input | Store |
 |---|---|---|---|
@@ -121,6 +115,12 @@ Paste one of these inputs into the Actor's JSON input in Apify Console, or use i
 | Plan a family stay | Resorts with a pool in and around Da Nang for two adults and two children (5 and 9), up to 400,000 won a night. | [family-resorts.json](examples/family-resorts.json) | [Run it](https://apify.com/knagymate/my-real-trip-hotels-scraper) |
 | List Korean-run guesthouses | Korean-run guesthouses and apartments (minbak, 한인민박) in and around Paris, often with coupons in `deals`. | [korean-guesthouses.json](examples/korean-guesthouses.json) | [Run it](https://apify.com/knagymate/my-real-trip-hotels-scraper) |
 | Check holiday availability | 5-star hotels in Busan over the Lunar New Year 2027, from a pasted search URL. `isSoldOut` shows which ones are already full. | [holiday-availability.json](examples/holiday-availability.json) | [Run it](https://apify.com/knagymate/my-real-trip-hotels-scraper) |
+
+## Integrations
+
+- **Make, Zapier and n8n**: send new prices to Google Sheets or Slack and compare `totalPrice` by `propertyId`.
+- **Apify API**: start runs and read results from your own code, as in the scripts above.
+- **AI agents**: let an assistant look up Korean hotel prices through the [Apify MCP server](https://mcp.apify.com).
 
 ## FAQ
 
@@ -143,6 +143,10 @@ Paste one of these inputs into the Actor's JSON input in Apify Console, or use i
 - [MyRealTrip Tours & Tickets Scraper](https://apify.com/knagymate/my-real-trip-tours-scraper): tours, tickets and activities on the same site.
 - [Yeogi Hotel Scraper](https://apify.com/knagymate/yeogi-scraper): hotel, motel and pension prices in Korea.
 - [Agoda Hotel Scraper](https://apify.com/knagymate/fast-agoda-scraper): hotel prices and availability on Agoda.
+
+## Support
+
+Found a bug or need another field? Open an issue on the [Issues tab of the Actor](https://apify.com/knagymate/my-real-trip-hotels-scraper/issues). The [Store page](https://apify.com/knagymate/my-real-trip-hotels-scraper) also shows the current price.
 
 ## License
 
